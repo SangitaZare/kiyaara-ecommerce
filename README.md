@@ -19,8 +19,8 @@ and an AI shopping assistant over the catalogue.
 ## Problem it solves
 
 A small fashion shop needs more than a product list: customers want to browse, save favourites, pay a clear delivery charge and
-follow their order, while the owner needs to manage products and move orders through packing and shipping without anyone being
-able to skip a step. Kiyaara covers both sides, plus an assistant that answers shopping questions from the live catalogue and
+follow their order, while the owner needs to manage products and move orders through packing and shipping with rules that stop an
+order going backwards. Kiyaara covers both sides, plus an assistant that answers shopping questions from the live catalogue and
 from the signed-in customer's own orders instead of replying from a fixed script.
 
 ## Tech stack
@@ -155,10 +155,10 @@ Swagger UI is available in Development.
   cannot spend your API quota.
 - **The delivery charge lives in one class.** `DeliveryRules` is used by checkout and by the assistant's text, so the two can never
   disagree (free from ₹999, otherwise ₹79).
-- **Order status only moves forward.** `Placed → Packed → Shipped → Delivered`, with cancel allowed only before shipping, and each
-  change is recorded in the order's history.
-- **A leaked demo key cannot reach production.** `JwtKeyGuard` stops the API from starting outside Development if the signing key is
-  read from a file in the repository.
+- **Order status only moves forward.** `Placed → Packed → Shipped → Delivered` (the admin may jump ahead, never back), cancel is
+  allowed only before shipping, and each change is recorded in the order's history.
+- **The demo signing key cannot be used outside Development.** `JwtKeyGuard` stops the API from starting if the key is read from a
+  file in the repository, so a real deployment has to supply its own.
 - **It began as a Day 17 exercise** on custom middleware and CORS. The request-logging middleware and the explicit CORS policy are
   still at its core.
 
