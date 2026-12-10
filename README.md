@@ -1,5 +1,7 @@
 # Kiyaara
 
+[![CI](https://github.com/SangitaZare/kiyaara-ecommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/SangitaZare/kiyaara-ecommerce/actions/workflows/ci.yml)
+
 A full-stack e-commerce application — a customer storefront, a separate staff admin panel,
 and an AI shopping assistant over the catalogue.
 
